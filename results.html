@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Experiment: How Noise Breaks Quantum Computers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="name">Charishya Yarram | Honors Project</span>
+    <div>
+      <a href="index.html">The Quantum Computer</a>
+      <a href="results.html" class="current">My Experiment</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header>
+    <h1>My Experiment: How Noise Breaks Quantum Computers</h1>
+    <p class="intro">
+      I wrote quantum circuits in Python using Qiskit, IBM's open-source quantum software kit
+      (Schneider and Smalley). Each circuit
+      flips one qubit an even number of times, so the correct answer is always 0. I ran each
+      circuit 1,000 times on a perfect simulator and on a noisy simulator, and measured how
+      often it got the right answer.
+    </p>
+  </header>
+
+  <section>
+    <h2>Results</h2>
+    <div class="box">
+      <div class="chart">
+        <canvas id="results-chart"></canvas>
+      </div>
+    </div>
+    <p class="small">
+      Each point is the percent of 1,000 runs that came back with the correct answer (0).
+      The gray dashed line at 50% is what you'd get from random guessing.
+    </p>
+  </section>
+
+  <section>
+    <h2>Try It Yourself</h2>
+    <p class="intro">
+      This uses a simple formula to predict the accuracy:
+      <code>accuracy % = 50 + 50 &times; (1 &minus; error)<sup>gates</sup></code>,
+      where the error is written as a decimal (1% = 0.01). Since the answer can only be 0 or
+      1, a computer that's just guessing would still be right about 50% of the time. So the
+      closer the accuracy gets to 50%, the more the computer is just guessing.
+    </p>
+
+    <div class="calculator">
+      <div class="box">
+        <label>Error per gate: <strong id="error-label">1.0%</strong></label>
+        <input type="range" id="error" min="0" max="3" step="0.1" value="1">
+
+        <label>Number of gates: <strong id="gates-label">50</strong></label>
+        <input type="range" id="gates" min="1" max="200" value="50">
+
+        <div id="accuracy">80.3%</div>
+        <div class="small">predicted accuracy</div>
+      </div>
+
+      <div class="box">
+        <div class="chart">
+          <canvas id="try-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box found">
+      <h2>What I Found</h2>
+      <p>
+        The longer the circuit, the more chances noise has to cause an error. At 2% error
+        per gate and 100 gates, the noisy computer was right only 54.1% of the time, barely
+        better than guessing.
+      </p>
+      <p>
+        This is why today's quantum computers can't run long, useful programs yet. Right now
+        these machines are "fragile, error-prone and limited in size" (Swayne), and "errors in
+        quantum computing do not stay contained" (Keyfactor Team). My results show the same
+        thing: every extra gate is another chance for the answer to go wrong. Researchers need
+        to spend most of their time, not developing the actual computational process itself,
+        but just trying to make sure that quantum computing should work as it should.
+      </p>
+    </div>
+  </section>
+
+  <section class="works-cited" id="sources">
+    <h2>Works Cited</h2>
+    <p>"Chart.js." <i>Chart.js</i>, www.chartjs.org. JavaScript library used for the graphs.</p>
+    <p>"Dilution Refrigerator." <i>QuEra Computing</i>, www.quera.com/glossary/dilution-refrigerator.</p>
+    <p>Fixsen, D. J. "The Temperature of the Cosmic Microwave Background." <i>The Astrophysical Journal</i>, vol. 707, no. 2, 2009, pp. 916-920, https://doi.org/10.1088/0004-637X/707/2/916.</p>
+    <p>Keyfactor Team. "Advantages and Disadvantages of Quantum Computing: What You Need to Know." <i>Keyfactor</i>, 30 June 2026, www.keyfactor.com/blog/advantages-and-disadvantages-of-quantum-computing/.</p>
+    <p>Kjaergaard, Morten, et al. "Superconducting Qubits: Current State of Play." <i>Annual Review of Condensed Matter Physics</i>, vol. 11, 2020, pp. 369-395, https://doi.org/10.1146/annurev-conmatphys-031119-050605.</p>
+    <p>Krinner, Sebastian, et al. "Engineering Cryogenic Setups for 100-Qubit Scale Superconducting Circuit Systems." <i>EPJ Quantum Technology</i>, vol. 6, no. 2, 2019, https://doi.org/10.1140/epjqt/s40507-019-0072-0.</p>
+    <p>Schneider, Josh, and Ian Smalley. "Quantum Computing." <i>IBM</i>, updated 2 Apr. 2026, www.ibm.com/think/topics/quantum-computing.</p>
+    <p>Sudhakar, Vijay. "When AI Meets Quantum: The Next Great Leap in Computing." <i>Communications of the ACM</i>, 9 Oct. 2026, cacm.acm.org/blogcacm/when-ai-meets-quantum-the-next-great-leap-in-computing/.</p>
+    <p>Swayne, Matt. "Quantum Computing Vs AI: Myths, Limits &amp; Real Potential." <i>The Quantum Insider</i>, 7 Jan. 2026, thequantuminsider.com/2026/01/07/quantum-computing-vs-ai/.</p>
+    <p>"three.js." <i>three.js</i>, threejs.org. JavaScript library used for the 3D model.</p>
+  </section>
+
+</main>
+
+<footer>
+  Charishya Yarram, English III Honors, 2026 &nbsp;|&nbsp;
+  Made with HTML, CSS, and JavaScript
+</footer>
+
+<!-- Chart.js, loaded from a CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="results.js"></script>
+</body>
+</html>

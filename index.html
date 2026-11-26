@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Why Is a Quantum Computer So Hard to Run?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="name">Charishya Yarram | Honors Project</span>
+    <div>
+      <a href="index.html" class="current">The Quantum Computer</a>
+      <a href="results.html">My Experiment</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header>
+    <h1>Why Is a Quantum Computer So Hard to Run?</h1>
+    <p class="intro">
+      Quantum computing is different from classical computing; it uses both subatomic and
+      quantum mechanics to solve problems that would take regular computers millions of years
+      to solve. However, despite all of this, quantum computers are in no state to be used.
+      This is a model of a dilution refrigerator, a type of cryostat that cools the quantum
+      chip to near absolute zero ("Dilution Refrigerator"). People call it the "chandelier"
+      because of its stacked gold plates, but it isn't the computer itself. The only part that
+      actually computes is the small chip at the very bottom. Everything above it is there to
+      keep that chip cold and cut off from the outside world. Click on a part to see why it
+      makes these machines so hard to use.
+    </p>
+  </header>
+
+  <div class="model-area">
+    <div id="model">
+      <p class="tip">Drag to rotate, scroll to zoom, click a part</p>
+    </div>
+
+    <div id="info" class="box">
+
+      <!-- this shows up first, before anything is clicked -->
+      <div id="info-start">
+        <span class="label">How to use this</span>
+        <h3>Pick a part</h3>
+        <p>
+          Click anything on the model, or use the buttons below. The shielding is the
+          see-through cylinder around the outside.
+        </p>
+      </div>
+
+      <!-- one of these shows up when you click a part (the rest stay hidden) -->
+      <div id="info-plates" class="part-info">
+        <span class="label">Cooling stages</span>
+        <h3>It takes days to cool down</h3>
+        <p>
+          Each gold plate is a cooling stage, and each one is colder than the one above it.
+          The top plate is around 50 K (-370 &deg;F), the next is about 4 K (-452 &deg;F), and
+          the lower ones go below 1 K (-458 &deg;F) (Krinner et al.). Keyfactor describes these
+          cooling systems as "large, complex, and expensive" (Keyfactor Team). Heat has to be
+          pulled out one stage at a time, so cooling the machine down usually takes one to two
+          days ("Dilution Refrigerator"). To ensure that quantum computing is being built as it
+          should, it requires so much attention, so much money, and so many things that are
+          not easy to find just yet.
+        </p>
+      </div>
+
+      <div id="info-bottom" class="part-info">
+        <span class="label">Bottom plate</span>
+        <h3>Colder than outer space</h3>
+        <p>
+          The bottom plate is the coldest part of the machine, at about 0.015 Kelvin
+          (-459.64 &deg;F). Absolute zero, the coldest anything can ever get, is 0 K
+          (-459.67 &deg;F). IBM says quantum processors need to be "approximately a hundred
+          times colder than a single degree past absolute zero" (Schneider and Smalley).
+          Outer space is about 2.7 K, or -455 &deg;F (Fixsen), so this plate is much colder
+          than space. Temperature plays an extremely major role in decoherence; if a quantum
+          computer lies in an environment that is even a little over such freezing
+          temperatures, it will not only most likely have trouble working, but may not
+          function at all.
+        </p>
+      </div>
+
+      <div id="info-shield" class="part-info">
+        <span class="label">Shielding</span>
+        <h3>Qubits notice everything</h3>
+        <p>
+          Quantum decoherence occurs when a quantum system, a quantum computer, interacts with
+          its surrounding environments, and loses not only its special quantum properties, but
+          also its quantum state. "Vibrations, temperature fluctuations, and electromagnetic
+          interference can knock a qubit out of its quantum state through a process called
+          decoherence" (Keyfactor Team). That's why the machine needs "supercooled
+          refrigerators, insulation, and vacuum chambers" (Keyfactor Team). As IBM puts it,
+          "quantum computing requires avoiding and minimizing decoherence" (Schneider and
+          Smalley).
+        </p>
+      </div>
+
+      <div id="info-wires" class="part-info">
+        <span class="label">Wires</span>
+        <h3>Every wire leaks heat</h3>
+        <p>
+          The qubits are controlled by "room-temperature electronic components" (Schneider and
+          Smalley), so wires have to run all the way from the outside down to the chip. A large
+          machine has hundreds of them, and every wire carries a little heat and electrical
+          noise down with it. The more qubits you add, the more wires you need, and the harder
+          it gets to keep the bottom cold (Krinner et al.). Unlike AI, which runs on hardware
+          that already exists, nearly everything in Quantum Computing must be built from
+          scratch.
+        </p>
+      </div>
+
+      <div id="info-chip" class="part-info">
+        <span class="label">Qubit chip</span>
+        <h3>Qubits don't last long</h3>
+        <p>
+          This chip is where the computing actually happens. It holds the qubits, which are
+          bits that can represent both one and zero at the same time, otherwise known as
+          qubits in superposition. But a qubit can only stay in
+          superposition for around 100 microseconds, or 0.0001 seconds (Kjaergaard et al.).
+          Every program has to finish before the qubits "fall over" and lose their information.
+        </p>
+      </div>
+
+      <div id="info-calibration" class="part-info">
+        <span class="label">Calibration</span>
+        <h3>It has to be re-tuned constantly</h3>
+        <p>
+          Quantum computers need "precise control over physical systems, continuous
+          calibration, and constant mitigation of noise" (Swayne). Keeping one running means
+          "constantly adjusting dozens or hundreds of control parameters against a noise
+          environment that changes hour to hour" (Sudhakar). While it is true that quantum
+          computers can solve problems at unmatchable paces, most of the time would be just
+          spent trying to make sure everything around the computer is at a perfect level just
+          to allow the quantum computer to function in the first place.
+        </p>
+      </div>
+
+      <div id="part-list">
+        <button id="btn-plates" onclick="showPart('plates')">Cooling stages</button>
+        <button id="btn-bottom" onclick="showPart('bottom')">Bottom plate</button>
+        <button id="btn-shield" onclick="showPart('shield')">Shielding</button>
+        <button id="btn-wires" onclick="showPart('wires')">Wires</button>
+        <button id="btn-chip" onclick="showPart('chip')">Qubit chip</button>
+        <button id="btn-calibration" onclick="showPart('calibration')">Calibration</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Can You Run a Quantum Computer?</h2>
+    <p class="intro">
+      Get the machine ready, then press Run Program. If something isn't set up right, the
+      qubits will pick up errors and the program will fail.
+    </p>
+
+    <div class="controls">
+      <div class="box">
+        <h3>Temperature</h3>
+        <div class="reading" id="temp-reading">300 K (80 &deg;F)</div>
+        <input type="range" id="temp" min="0" max="5" value="0">
+        <p class="small" id="temp-text">Room temperature</p>
+        <p class="small">K stands for Kelvin. 0 K is absolute zero, the coldest anything can get.</p>
+      </div>
+
+      <div class="box">
+        <h3>Shielding</h3>
+        <label class="check">
+          <input type="checkbox" id="shield"> <span id="shield-text">Off</span>
+        </label>
+        <p class="small">Blocks outside heat, vibration, and radio signals.</p>
+      </div>
+
+      <div class="box">
+        <h3>Calibration</h3>
+        <button id="calibrate">Calibrate qubits</button>
+        <progress id="calib-bar" value="0" max="100"></progress>
+        <p class="small" id="calib-text">Not calibrated yet</p>
+      </div>
+    </div>
+
+    <button id="run">Run Program</button>
+    <div id="output"></div>
+  </section>
+
+  <p class="closing">
+    The quantum computer itself is incredibly fast. Everything around it is what makes it
+    slow and hard.
+  </p>
+
+</main>
+
+<footer>
+  Charishya Yarram, English III Honors, 2026 &nbsp;|&nbsp;
+  Made with HTML, CSS, and JavaScript &nbsp;|&nbsp;
+  <a href="results.html#sources">Sources</a>
+</footer>
+
+<!-- three.js and its mouse controls, loaded from a CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
